@@ -2,7 +2,7 @@
 
 prompt="$1"
 
-curl https://openrouter.ai/api/v1/chat/completions \
+curl -fsS https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
   -H "Content-Type: application/json" \
   -d "$(jq -n \
