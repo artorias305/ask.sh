@@ -2,12 +2,16 @@
 
 set -euo pipefail
 
+show_model=false
+
 file=""
 prompt=""
 
-while getopts "f:" opt; do
+while getopts "f:m" opt; do
   case $opt in
     f) file="$OPTARG" ;;
+    m) show_model=true ;;
+    *) echo "Invalid option" >&2; exit 1 ;;
   esac
 done
 
@@ -42,8 +46,13 @@ json=$(jq -n \
     ]
   }')
 
-curl -fsS https://openrouter.ai/api/v1/chat/completions \
+response=$(curl -fsS https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
   -H "Content-Type: application/json" \
-  -d "$json" \
-| jq -r '.choices[0].message.content'
+  -d "$json")
+
+if $show_model; then
+  echo "Model: $(echo "$response" | jq -r '.model')"
+fi
+
+echo "$response" | jq -r '.choices[0].message.content'
