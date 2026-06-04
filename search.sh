@@ -15,4 +15,5 @@ curl https://openrouter.ai/api/v1/chat/completions \
           content: $prompt
         }
       ]
-    }')"
+    }')" \
+  | jq -r '.choices[0].message.content'
